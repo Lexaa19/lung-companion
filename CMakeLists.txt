@@ -25,30 +25,10 @@ set(APP_SOURCES
     src/app/app.c
 )
 
-set(APP_LIBS lvgl lvgl::examples lvgl::demos lvgl::thorvg ${SDL2_LIBRARIES} m pthread)
-
-# ---------------------------------------------------------------------------
-# LVGL Pro Editor project: the screens you design visually live in ui/.
-# When the Editor has exported its C code there (with its own CMakeLists.txt),
-# it is compiled as the "lib-ui" library and linked into the app.
-# ---------------------------------------------------------------------------
-if(EXISTS "${PROJECT_SOURCE_DIR}/ui/CMakeLists.txt")
-    add_subdirectory(ui)
-    target_compile_definitions(lib-ui PUBLIC LV_LVGL_H_INCLUDE_SIMPLE)
-    target_include_directories(lib-ui PUBLIC
-        ${PROJECT_SOURCE_DIR}/ui
-        ${PROJECT_SOURCE_DIR}/lvgl
-    )
-    list(APPEND APP_LIBS lib-ui)
-    message(STATUS "LVGL Pro UI found in ui/")
-else()
-    message(STATUS "No LVGL Pro UI in ui/ yet: building without it")
-endif()
-
 add_executable(main ${APP_SOURCES})
 target_include_directories(main PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
-target_link_libraries(main ${APP_LIBS})
+target_link_libraries(main lvgl lvgl::examples lvgl::demos lvgl::thorvg ${SDL2_LIBRARIES} m pthread)
 
 # Strict warnings for YOUR code in Debug builds: they catch many beginner mistakes
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")

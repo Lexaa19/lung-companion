@@ -1,7 +1,7 @@
 # Lung Companion
 
-A breathing coach for a small touchscreen device, built with
-[LVGL](https://lvgl.io) and the LVGL Pro Editor. It guides people through
+A breathing coach for a small touchscreen device, written in C with
+[LVGL](https://lvgl.io). It guides people through
 breathing exercises used in pulmonary rehabilitation (pursed-lip, belly and box
 breathing) with a calm animated circle.
 
@@ -30,8 +30,7 @@ Or open `lung-companion.code-workspace` in VS Code and press **F5**.
 ```
 src/main.c        starts LVGL and the simulator window (rarely changed)
 src/hal/          PC "hardware": SDL window, mouse and keyboard
-src/app/          the app's logic (C)
-ui/               the screens, designed in the LVGL Pro Editor (XML)
+src/app/          the app: screens, styles and breathing logic (C)
 lv_conf.h         LVGL configuration
 lvgl/             the LVGL library (git submodule)
 docs/DESIGN.md    what the app looks like and how it behaves

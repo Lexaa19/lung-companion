@@ -280,12 +280,24 @@ When the last phase of the last round ends, go to FINISHED.
 | Current session | which exercise, current round, current phase, seconds left, state | one struct |
 | Sessions this week | 5 | later milestone; in RAM on the PC, saved to flash on a real device |
 
-### Split between LVGL Pro and C
+### Code organization (suggested)
 
-| Built in LVGL Pro (XML) | Written by you in C |
+One `.c` file per job keeps the code easy to find. Every new `.c` file must also
+be added to `APP_SOURCES` in `CMakeLists.txt`.
+
+| File | Job |
 |---|---|
-| All 5 screens and their layout | Exercise data (array of structs) |
-| Colors, fonts and spacing as global styles/constants | Session state machine (section 5) |
-| Reusable components: exercise card, stepper row, primary button | Circle grow/shrink animation and color changes |
-| Static texts (titles, steps, About) | 1-second countdown timer |
-| Screen navigation where it's simple (Back, Done) | Updating labels and the progress bar |
+| `src/app/app.c` | `app_init()`: set up the theme, load HOME |
+| `src/app/ui_theme.c/.h` | All colors, fonts and `static lv_style_t` styles in one place |
+| `src/app/ui_widgets.c/.h` | Reusable builders, e.g. `ui_exercise_card_create(parent, exercise)`, `ui_stepper_create(...)`, `ui_primary_button_create(...)` |
+| `src/app/screen_home.c` | Builds the HOME screen |
+| `src/app/screen_setup.c` | Builds SETUP; the steppers edit the selected exercise |
+| `src/app/screen_session.c` | Builds SESSION; shows what the session logic says |
+| `src/app/screen_summary.c` | Builds SUMMARY |
+| `src/app/screen_about.c` | Builds ABOUT |
+| `src/app/exercises.c/.h` | The array of exercise structs (data only, no LVGL) |
+| `src/app/breath_session.c/.h` | The state machine, phases, timer and animation (section 5) |
+
+**Rule of thumb:** screen files only *build and show*; `breath_session.c` *decides*.
+They talk through a few functions (or, later, LVGL subjects); see milestone M6
+in the learning guide.
